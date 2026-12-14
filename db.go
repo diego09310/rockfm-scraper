@@ -69,6 +69,9 @@ func getLastSong() Song {
 	var title string
 	var artist string
 	err = row.Scan(&title, &artist)
+	if errors.Is(err, sql.ErrNoRows) {
+		return Song{}
+	}
 	if err != nil {
 		panic(err)
 	}
